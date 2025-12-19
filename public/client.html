@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Workspace | Skill Gate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="client.css">
+</head>
+<body class="client-body">
+
+    <aside class="sidebar">
+        <a href="index.html" class="logo-link">
+            <div class="logo">Skill<span>Gate</span></div>
+        </a>
+        <nav class="side-nav">
+            <a href="#" class="nav-item active">Overview</a>
+            <a href="#" class="nav-item" onclick="toggleModal('gigs-modal')">My Gigs</a>
+            <a href="freelancer.html" class="nav-item">Talent Hub</a>
+        </nav>
+        <button class="btn-post" onclick="toggleDrawer()">+ Post Job</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="dashboard-banner">
+            <div class="banner-inner">
+                <span class="breadcrumb">Workspace / Overview</span>
+                <h1 class="heading-xl">Welcome, <span class="thin">Project Owner</span></h1>
+            </div>
+            <div class="profile-action"><div class="avatar-ring">JD</div></div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="content-grid-aesthetic">
+                <div class="aesthetic-block explorer-bg" onclick="toggleModal('role-modal')">
+                    <div class="block-info">
+                        <span class="mini-tag">Discovery</span>
+                        <h2 class="aesthetic-heading">Role Explorer</h2>
+                        <p class="aesthetic-p">Find elite talent across 10+ specialized domains.</p>
+                    </div>
+                    <div class="chip-cluster">
+                        <span class="floating-chip">UI/UX</span>
+                        <span class="floating-chip">React</span>
+                        <span class="floating-chip">+ More</span>
+                    </div>
+                </div>
+
+                <div class="aesthetic-block listing-bg" onclick="toggleDrawer()">
+                    <div class="block-info">
+                        <span class="mini-tag carmine-tag">Create</span>
+                        <h2 class="aesthetic-heading">New Listing</h2>
+                        <p class="aesthetic-p">Optimize for beginner traction via Level-Matching.</p>
+                    </div>
+                    <button class="aesthetic-action-btn">Start Draft &rarr;</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="listing-drawer" class="drawer">
+        <div class="drawer-header">
+            <h3>New Listing</h3>
+            <button class="close-icon-btn" onclick="toggleDrawer()">✕</button>
+        </div>
+        <div class="drawer-body">
+            <div class="input-group">
+                <label>Project Title</label>
+                <input type="text" id="job-title" placeholder="e.g. Modern Fintech Logo">
+            </div>
+            <div class="input-group">
+                <label>Your Contact Email (Private)</label>
+                <input type="email" id="job-email" placeholder="Where you want to receive applications">
+            </div>
+            <div class="input-group">
+                <label>Expertise Level</label>
+                <div class="select-wrapper">
+                    <select id="job-level">
+                        <option>Entry Level</option>
+                        <option>Intermediate</option>
+                        <option>Expert</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Budget (₹)</label>
+                <input type="number" id="job-budget" placeholder="INR">
+            </div>
+            <div class="input-group">
+                <label>Vision</label>
+                <textarea id="job-desc" placeholder="Details..."></textarea>
+            </div>
+            <button class="btn-aesthetic-primary" style="width: 100%;" onclick="publishJob()">Publish Project</button>
+        </div>
+    </div>
+
+    <div id="success-popup" class="popup-overlay">
+        <div class="success-card">
+            <div class="check-icon">✓</div>
+            <h2 class="heading-sm">Listing Successful</h2>
+            <button class="btn-aesthetic-primary" style="width: 100%" onclick="toggleModal('success-popup')">Continue</button>
+        </div>
+    </div>
+
+    <div id="gigs-modal" class="popup-overlay">
+        <div class="modal-card">
+            <div class="modal-header"><h3>Your Active Gigs</h3><button class="close-icon-btn" onclick="toggleModal('gigs-modal')">✕</button></div>
+            <div id="job-container" class="modal-feed"><div class="empty-state">No listings found.</div></div>
+        </div>
+    </div>
+
+    <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer()"></div>
+
+    <script>
+        function toggleDrawer() { 
+            document.getElementById('listing-drawer').classList.toggle('active'); 
+            document.getElementById('drawer-overlay').classList.toggle('active'); 
+        }
+        function toggleModal(id) { document.getElementById(id).classList.toggle('active'); }
+
+        function publishJob() {
+            const title = document.getElementById('job-title').value;
+            const email = document.getElementById('job-email').value; // Get the email
+            const level = document.getElementById('job-level').value;
+            const budget = document.getElementById('job-budget').value;
+            const desc = document.getElementById('job-desc').value;
+
+            if(!title || !email || !desc || !budget) {
+                alert("Please fill all fields, including your contact email.");
+                return;
+            }
+
+            const newJob = {
+                title: title,
+                clientEmail: email, // Save the email
+                level: level,
+                budget: budget,
+                desc: desc,
+                timestamp: new Date().getTime()
+            };
+
+            const jobs = JSON.parse(localStorage.getItem('skillGateJobs') || '[]');
+            jobs.push(newJob);
+            localStorage.setItem('skillGateJobs', JSON.stringify(jobs));
+
+            toggleDrawer();
+            updateClientGigModal();
+            setTimeout(() => toggleModal('success-popup'), 300);
+
+            // Clear inputs
+            document.getElementById('job-title').value = '';
+            document.getElementById('job-email').value = '';
+            document.getElementById('job-budget').value = '';
+            document.getElementById('job-desc').value = '';
+        }
+
+        function updateClientGigModal() {
+            const container = document.getElementById('job-container');
+            const jobs = JSON.parse(localStorage.getItem('skillGateJobs') || '[]');
+            if (jobs.length === 0) return;
+            container.innerHTML = '';
+            jobs.reverse().forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'job-display-card';
+                card.innerHTML = `<div class="card-meta"><span class="job-badge">${job.level}</span><span class="job-price">₹${job.budget}</span></div><h4>${job.title}</h4><p>${job.desc}</p>`;
+                container.appendChild(card);
+            });
+        }
+        window.onload = updateClientGigModal;
+    </script>
+</body>
+</html>

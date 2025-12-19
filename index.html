@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gate | Entry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="gate-theme">
+
+    <div id="entry-gate" class="overlay-gradient">
+        <div class="gate-wrapper">
+            <div class="gate-header">
+                <div class="gate-logo-white">Skill<span>Gate</span></div>
+                <p class="tagline-white">The premium freelance corridor</p>
+            </div>
+
+            <div class="gate-options">
+                <div class="gate-card-glass" onclick="selectPath('client')">
+                    <div class="card-content">
+                        <span class="gate-label-alt">Hire</span>
+                        <h3>Project Owner</h3>
+                        <span class="gate-link-white">Get Started &rarr;</span>
+                    </div>
+                </div>
+
+                <div class="gate-card-glass" onclick="selectPath('freelancer')">
+                    <div class="card-content">
+                        <span class="gate-label-alt">Work</span>
+                        <h3>Professional</h3>
+                        <span class="gate-link-white">Find Gigs &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="floating-mission">
+                Skill Gate uses <strong>Level-Matching</strong> to prioritize beginner traction. <br>
+                We ensure entry-level roles stay visible to help new talent scale.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
